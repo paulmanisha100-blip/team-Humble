@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Issue Reporting Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>City Issue Reporting Platform</h1>
+        <div style="display: flex; gap: 1rem; align-items: center;">
+            <input type="text" id="loginInput" placeholder="Enter User ID (e.g. User123)" value="User123" style="padding: 0.5rem; border-radius: 0.25rem; border: 1px solid var(--border);">
+            <button id="loginBtn" style="padding: 0.5rem 1rem;">Login</button>
+            <span style="font-weight: 600; color: var(--success); margin-left: 1rem;">Balance: <span id="userBalance">0</span></span>
+        </div>
+    </header>
+
+    <main>
+        <div id="welcomeMessage" style="grid-column: 1 / -1; background: #DBEAFE; color: #1E40AF; padding: 1rem; border-radius: 0.5rem; text-align: center; font-weight: 500;">
+            Logged in as: <span id="currentUserDisplay">User123</span>
+        </div>
+
+        <section class="card" id="submitSection">
+            <h2>Report an Issue</h2>
+            <form id="issueForm">
+                <div class="form-group">
+                    <label for="description">Description:</label>
+                    <textarea id="description" rows="3" required placeholder="Describe the issue (e.g. pothole on main street)..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="imageUpload">Upload Image:</label>
+                    <input type="file" id="imageUpload" accept="image/*">
+                </div>
+                <div class="form-group">
+                    <p class="fee-text">Fee: 1 Balance point</p>
+                </div>
+                <button type="submit" id="submitBtn">Pay fee & Submit Report</button>
+            </form>
+            <div id="statusMessage"></div>
+        </section>
+
+        <section class="card" id="listSection">
+            <h2>Reported Issues</h2>
+            <button id="refreshBtn">Refresh List</button>
+            <div id="issuesList"></div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
